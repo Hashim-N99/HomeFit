@@ -39,11 +39,15 @@
     top: 50%;
     transform: translateY(-50%);
     color: var(--muted);
+    font-size: 16px;
     pointer-events: none;
+    z-index: 1;
 }
 
-.exercise-search input {
-    padding-left: 43px;
+.exercise-search input[type="search"] {
+    width: 100%;
+    padding: 15px 16px 15px 45px;
+    box-sizing: border-box;
 }
 
 .filter-grid {
