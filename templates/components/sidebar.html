@@ -20,14 +20,18 @@
 
         </a>
 
-        <span class="menu-link disabled"
-              aria-disabled="true">
+        
+        <a href="{% url 'exercise_list' %}"
+            class="menu-link
+            {% if request.resolver_match.url_name == 'exercise_list' or request.resolver_match.url_name == 'exercise_detail' %}
+                active
+            {% endif %}">
 
             <i class="bi bi-person-arms-up"></i>
             Exercises
-            <small>Soon</small>
 
-        </span>
+        </a>
+
 
         <span class="menu-link disabled"
               aria-disabled="true">

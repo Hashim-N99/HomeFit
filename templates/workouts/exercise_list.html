@@ -1,0 +1,352 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Exercise Library | HomeFit{% endblock %}
+
+{% block page_title %}Exercise Library{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/exercises.css' %}">
+
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<!-- Page Heading -->
+
+<section class="exercise-heading">
+
+    <span class="eyebrow">
+        DISCOVER YOUR NEXT MOVE
+    </span>
+
+    <h1>Exercise Library</h1>
+
+    <p>
+        Explore exercises that match your
+        fitness level and goals.
+    </p>
+
+</section>
+
+
+<!-- Search and Filters -->
+
+<form method="GET" class="exercise-filters">
+
+    <div class="exercise-search">
+
+        <i class="bi bi-search"></i>
+
+        <input type="search"
+               name="search"
+               aria-label="Search exercises"
+               placeholder="Search exercises..."
+               value="{{ search }}">
+
+    </div>
+
+    <div class="filter-grid">
+
+        <!-- Muscle Group -->
+
+        <div>
+
+            <label for="muscle">
+                Muscle Group
+            </label>
+
+            <select name="muscle" id="muscle">
+
+                <option value="">
+                    All Muscle Groups
+                </option>
+
+                {% for muscle in muscle_groups %}
+
+                    <option value="{{ muscle }}"
+                        {% if selected_muscle == muscle %}
+                            selected
+                        {% endif %}>
+
+                        {{ muscle|title }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- Difficulty -->
+
+        <div>
+
+            <label for="difficulty">
+                Difficulty
+            </label>
+
+            <select name="difficulty" id="difficulty">
+
+                <option value="">
+                    All Levels
+                </option>
+
+                {% for value, label in difficulty_choices %}
+
+                    <option value="{{ value }}"
+                        {% if selected_difficulty == value %}
+                            selected
+                        {% endif %}>
+
+                        {{ label }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- Equipment -->
+
+        <div>
+
+            <label for="equipment">
+                Equipment
+            </label>
+
+            <select name="equipment" id="equipment">
+
+                <option value="">
+                    All Equipment
+                </option>
+
+                {% for value, label in equipment_choices %}
+
+                    <option value="{{ value }}"
+                        {% if selected_equipment == value %}
+                            selected
+                        {% endif %}>
+
+                        {{ label|title }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+    </div>
+
+
+    <div class="filter-actions">
+
+        <button type="submit" class="btn">
+
+            <i class="bi bi-funnel"></i>
+            Apply Filters
+
+        </button>
+
+        <a href="{% url 'exercise_list' %}"
+           class="btn-outline">
+
+            <i class="bi bi-arrow-counterclockwise"></i>
+            Reset
+
+        </a>
+
+    </div>
+
+</form>
+
+
+<!-- Result Count -->
+
+<div class="exercise-results">
+
+    <p>
+        Showing {{ total_exercises }}
+        exercise{{ total_exercises|pluralize }}
+    </p>
+
+    {% if search %}
+
+        <span>
+            Results for "{{ search }}"
+        </span>
+
+    {% endif %}
+
+</div>
+
+
+<!-- Exercise Cards -->
+
+<div class="exercise-grid">
+
+    {% for exercise in page_obj %}
+
+        <article class="exercise-card">
+
+            <a href="{% url 'exercise_detail' exercise.pk %}"
+               class="exercise-image">
+
+                {% if exercise.image %}
+
+                    <img src="{{ exercise.image.url }}"
+                         alt="{{ exercise.name }}"
+                         loading="lazy">
+
+                {% else %}
+
+                    <div class="exercise-placeholder">
+
+                        <i class="bi bi-person-arms-up"></i>
+
+                    </div>
+
+                {% endif %}
+
+                <span class="difficulty-tag {{ exercise.difficulty }}">
+
+                    {{ exercise.get_difficulty_display }}
+
+                </span>
+
+            </a>
+
+            <div class="exercise-card-body">
+
+                <span class="exercise-category">
+
+                    {{ exercise.category.name }}
+
+                </span>
+
+                <h3>
+
+                    <a href="{% url 'exercise_detail' exercise.pk %}">
+
+                        {{ exercise.name }}
+
+                    </a>
+
+                </h3>
+
+                <p>
+                    {{ exercise.description|truncatewords:16 }}
+                </p>
+
+                <div class="exercise-meta">
+
+                    <span>
+
+                        <i class="bi bi-bullseye"></i>
+
+                        {{ exercise.muscle_group|default:"General" }}
+
+                    </span>
+
+                    <span>
+
+                        <i class="bi bi-box-seam"></i>
+
+                        {{ exercise.get_equipment_display|default:exercise.equipment|default:"Not specified" }}
+
+                    </span>
+
+                </div>
+
+                <a href="{% url 'exercise_detail' exercise.pk %}"
+                   class="exercise-link">
+
+                    View Exercise
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+        </article>
+
+    {% empty %}
+
+        <div class="exercise-empty">
+
+            <i class="bi bi-search"></i>
+
+            <h2>No exercises found</h2>
+
+            <p>
+                Try a different search or
+                change your filters.
+            </p>
+
+            <a href="{% url 'exercise_list' %}"
+               class="btn">
+
+                Clear Filters
+
+            </a>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- Pagination -->
+
+{% if page_obj.has_other_pages %}
+
+    <nav class="pagination" aria-label="Exercise pages">
+
+        {% if page_obj.has_previous %}
+
+            <a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">
+
+                <i class="bi bi-chevron-left"></i>
+
+                Previous
+
+            </a>
+
+        {% endif %}
+
+        <span class="current-page">
+
+            Page {{ page_obj.number }}
+            of {{ page_obj.paginator.num_pages }}
+
+        </span>
+
+        {% if page_obj.has_next %}
+
+            <a href="?{% if query_string %}{{ query_string }}&amp;{% endif %}page={{ page_obj.next_page_number }}">
+
+                Next
+
+                <i class="bi bi-chevron-right"></i>
+
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+{% endif %}
+
+{% endblock %}

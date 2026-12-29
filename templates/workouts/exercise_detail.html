@@ -1,0 +1,283 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}{{ exercise.name }} | HomeFit{% endblock %}
+
+{% block page_title %}Exercise Details{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet"
+      href="{% static 'css/exercises.css' %}">
+
+{% endblock %}
+
+
+{% block dashboard_content %}
+
+<!-- Back Navigation -->
+
+<a href="{% url 'exercise_list' %}"
+   class="back-link">
+
+    <i class="bi bi-arrow-left"></i>
+
+    Back to Exercise Library
+
+</a>
+
+
+<!-- Exercise Header -->
+
+<section class="exercise-heading">
+
+    <span class="eyebrow">
+
+        {{ exercise.category.name }}
+
+    </span>
+
+    <h1>{{ exercise.name }}</h1>
+
+    <p>{{ exercise.description }}</p>
+
+</section>
+
+
+<!-- Main Exercise Information -->
+
+<div class="exercise-detail-grid">
+
+    <section class="exercise-detail-media">
+
+        {% if exercise.image %}
+
+            <img src="{{ exercise.image.url }}"
+                 alt="{{ exercise.name }}">
+
+        {% else %}
+
+            <div class="exercise-placeholder">
+
+                <i class="bi bi-person-arms-up"></i>
+
+                <p>No demonstration image available</p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <section class="dashboard-panel">
+
+        <div class="panel-heading">
+
+            <h3>Exercise Overview</h3>
+
+            <i class="bi bi-info-circle"></i>
+
+        </div>
+
+        <div class="detail-row">
+
+            <span>Category</span>
+
+            <strong>{{ exercise.category.name }}</strong>
+
+        </div>
+
+        <div class="detail-row">
+
+            <span>Muscle Group</span>
+
+            <strong>
+                {{ exercise.muscle_group|default:"General" }}
+            </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+            <span>Difficulty</span>
+
+            <strong class="primary-text">
+
+                {{ exercise.get_difficulty_display }}
+
+            </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+            <span>Equipment</span>
+
+            <strong>
+
+                {{ exercise.get_equipment_display|default:exercise.equipment|default:"Not specified" }}
+
+            </strong>
+
+        </div>
+
+        {% if exercise.video_url %}
+
+            <a href="{{ exercise.video_url }}"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn video-btn">
+
+                <i class="bi bi-play-circle"></i>
+
+                Watch Demonstration
+
+            </a>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+
+<!-- Exercise Instructions -->
+
+<section class="dashboard-panel instructions-panel">
+
+    <div class="panel-heading">
+
+        <h3>How to Perform</h3>
+
+        <i class="bi bi-list-check"></i>
+
+    </div>
+
+    <ol class="instruction-list">
+
+        {% for instruction in instructions %}
+
+            <li>
+
+                <span class="step-number">
+
+                    {{ forloop.counter }}
+
+                </span>
+
+                <p>{{ instruction }}</p>
+
+            </li>
+
+        {% empty %}
+
+            <li>
+
+                <p>No instructions available.</p>
+
+            </li>
+
+        {% endfor %}
+
+    </ol>
+
+</section>
+
+
+<!-- General Safety Reminder -->
+
+<section class="exercise-safety">
+
+    <i class="bi bi-shield-check"></i>
+
+    <div>
+
+        <h3>Train Safely</h3>
+
+        <p>
+            Focus on proper form, warm up before
+            exercising and stop if you experience
+            sharp pain or dizziness.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- Related Exercises -->
+
+{% if related_exercises %}
+
+    <div class="section-heading left">
+
+        <h2>Related Exercises</h2>
+
+        <p>
+            Explore more exercises in this category.
+        </p>
+
+    </div>
+
+    <div class="exercise-grid">
+
+        {% for related in related_exercises %}
+
+            <article class="exercise-card">
+
+                <a href="{% url 'exercise_detail' related.pk %}"
+                   class="exercise-image">
+
+                    {% if related.image %}
+
+                        <img src="{{ related.image.url }}"
+                             alt="{{ related.name }}"
+                             loading="lazy">
+
+                    {% else %}
+
+                        <div class="exercise-placeholder">
+
+                            <i class="bi bi-person-arms-up"></i>
+
+                        </div>
+
+                    {% endif %}
+
+                </a>
+
+                <div class="exercise-card-body">
+
+                    <span class="exercise-category">
+
+                        {{ related.category.name }}
+
+                    </span>
+
+                    <h3>{{ related.name }}</h3>
+
+                    <p>
+                        {{ related.get_difficulty_display }}
+                    </p>
+
+                    <a href="{% url 'exercise_detail' related.pk %}"
+                       class="exercise-link">
+
+                        View Exercise
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

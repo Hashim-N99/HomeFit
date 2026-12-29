@@ -1,0 +1,517 @@
+/* ==================================
+   1. EXERCISE PAGE HEADING
+================================== */
+
+.exercise-heading {
+    margin-bottom: 28px;
+}
+
+.exercise-heading h1 {
+    font-size: clamp(26px, 4vw, 36px);
+}
+
+.exercise-heading p {
+    font-size: 14px;
+    max-width: 800px;
+}
+
+
+/* ==================================
+   2. SEARCH AND FILTERS
+================================== */
+
+.exercise-filters {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 25px;
+}
+
+.exercise-search {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.exercise-search i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.exercise-search input {
+    padding-left: 43px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.filter-grid label {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-actions .btn {
+    width: auto;
+    margin-top: 0;
+}
+
+.exercise-results {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.exercise-results span {
+    color: var(--primary);
+}
+
+
+/* ==================================
+   3. EXERCISE GRID
+================================== */
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.exercise-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: 0.25s ease;
+}
+
+.exercise-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+}
+
+.exercise-image {
+    display: block;
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+    background: #1d2530;
+}
+
+.exercise-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.exercise-card:hover img {
+    transform: scale(1.04);
+}
+
+.exercise-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    color: var(--muted);
+    background: #1d2530;
+    padding: 20px;
+    text-align: center;
+}
+
+.exercise-placeholder i {
+    font-size: 52px;
+    opacity: 0.5;
+}
+
+.exercise-placeholder p {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+
+/* ==================================
+   4. DIFFICULTY LABELS
+================================== */
+
+.difficulty-tag {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #334155;
+    color: #f8fafc;
+}
+
+.difficulty-tag.beginner {
+    background: #163d25;
+    color: #86efac;
+}
+
+.difficulty-tag.intermediate {
+    background: #4a2e13;
+    color: #fdba74;
+}
+
+.difficulty-tag.advanced {
+    background: #4c1d24;
+    color: #fca5a5;
+}
+
+
+/* ==================================
+   5. EXERCISE CARD CONTENT
+================================== */
+
+.exercise-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.exercise-category {
+    color: var(--primary);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.exercise-card h3 {
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.exercise-card h3 a {
+    color: var(--text);
+}
+
+.exercise-card h3 a:hover {
+    color: var(--primary);
+}
+
+.exercise-card-body p {
+    font-size: 13px;
+    margin-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.exercise-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.exercise-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    background: var(--background);
+    padding: 6px 9px;
+    border-radius: 6px;
+}
+
+.exercise-meta i {
+    color: var(--primary);
+}
+
+.exercise-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+    margin-top: auto;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.exercise-link:hover {
+    color: #d9f99d;
+}
+
+
+/* ==================================
+   6. EMPTY STATE
+================================== */
+
+.exercise-empty {
+    grid-column: 1 / -1;
+    background: var(--card);
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.exercise-empty > i {
+    font-size: 48px;
+    color: var(--muted);
+}
+
+.exercise-empty h2 {
+    margin: 18px 0 8px;
+    font-size: 22px;
+}
+
+.exercise-empty .btn {
+    margin-top: 24px;
+}
+
+
+/* ==================================
+   7. PAGINATION
+================================== */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 35px 0 15px;
+}
+
+.pagination a,
+.current-page {
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    background: var(--card);
+}
+
+.pagination a:hover {
+    border-color: var(--primary);
+}
+
+.current-page {
+    color: var(--muted);
+}
+
+
+/* ==================================
+   8. EXERCISE DETAILS
+================================== */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.back-link:hover {
+    color: #d9f99d;
+}
+
+.exercise-detail-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.exercise-detail-media {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    min-height: 320px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exercise-detail-media img {
+    width: 100%;
+    max-height: 450px;
+    object-fit: contain;
+}
+
+.exercise-detail-media .exercise-placeholder {
+    min-height: 320px;
+}
+
+.video-btn {
+    margin-top: 25px;
+    width: 100%;
+}
+
+
+/* ==================================
+   9. EXERCISE INSTRUCTIONS
+================================== */
+
+.instructions-panel {
+    margin-bottom: 25px;
+}
+
+.instruction-list {
+    list-style: none;
+    padding: 0;
+}
+
+.instruction-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.instruction-list li:last-child {
+    border-bottom: none;
+}
+
+.step-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(163, 230, 53, 0.12);
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.instruction-list p {
+    padding-top: 4px;
+    font-size: 14px;
+    color: var(--text);
+}
+
+
+/* ==================================
+   10. SAFETY INFORMATION
+================================== */
+
+.exercise-safety {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+}
+
+.exercise-safety > i {
+    font-size: 26px;
+    color: var(--primary);
+}
+
+.exercise-safety h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.exercise-safety p {
+    font-size: 13px;
+}
+
+
+/* ==================================
+   11. RESPONSIVE DESIGN
+================================== */
+
+@media (max-width: 1200px) {
+
+    .exercise-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 750px) {
+
+    .exercise-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exercise-filters {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .exercise-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .exercise-image {
+        height: 220px;
+    }
+
+    .exercise-detail-media {
+        min-height: 240px;
+    }
+
+    .filter-actions .btn,
+    .filter-actions .btn-outline {
+        flex: 1;
+    }
+
+    .exercise-card-body {
+        padding: 18px;
+    }
+
+    .pagination {
+        gap: 8px;
+    }
+
+    .pagination a,
+    .current-page {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+}
