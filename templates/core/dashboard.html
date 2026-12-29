@@ -1,78 +1,282 @@
-{% extends 'base.html' %}
+{% extends 'dashboard_base.html' %}
 
 {% block title %}Dashboard | HomeFit{% endblock %}
 
-{% block content %}
+{% block page_title %}Overview{% endblock %}
 
-<section class="dashboard-header">
+{% block dashboard_content %}
 
-    <span class="eyebrow">YOUR FITNESS DASHBOARD</span>
+<!-- Welcome Section -->
+
+<section class="dashboard-welcome">
+
+    <span class="eyebrow">
+        YOUR FITNESS JOURNEY
+    </span>
 
     <h1>
-        Welcome, {{ user.first_name|default:user.username }}!
+        Welcome back,
+        {{ user.first_name|default:user.username }}!
     </h1>
 
     <p>
-        Every workout is a step towards your goal.
+        Every small step brings you closer to your goal.
     </p>
 
 </section>
 
+
+<!-- Dashboard Banner -->
+
+<section class="workout-banner">
+
+    <div class="banner-content">
+
+        <span class="eyebrow">
+            BECOME YOUR BEST SELF
+        </span>
+
+        <h2>Stronger every day.</h2>
+
+        <p>
+            Stay consistent and keep moving
+            towards your fitness goals.
+        </p>
+
+        <a href="{% url 'profile' %}" class="btn">
+            View Fitness Profile
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Statistics -->
+
+<div class="section-heading left">
+
+    <h2>Your Overview</h2>
+
+    <p>Track your fitness journey.</p>
+
+</div>
+
 <div class="stats-grid">
 
-    <div class="stat-card">
+    <article class="stat-card">
 
-        <p>Current Weight</p>
-
-        <h2>{{ profile.weight }} kg</h2>
-
-    </div>
-
-    <div class="stat-card">
-
-        <p>Target Weight</p>
-
-        <h2>
-            {% if profile.target_weight %}
-                {{ profile.target_weight }} kg
-            {% else %}
-                Not set
-            {% endif %}
-        </h2>
-
-    </div>
-
-    <div class="stat-card">
-
-        <p>Current BMI</p>
-
-        <h2>{{ profile.bmi|default_if_none:"--" }}</h2>
-
-    </div>
-
-    <div class="stat-card">
+        <div class="stat-icon">
+            <i class="bi bi-check2-circle"></i>
+        </div>
 
         <p>Completed Workouts</p>
 
         <h2>{{ completed_workouts }}</h2>
 
-    </div>
+        <small>All-time activity</small>
+
+    </article>
+
+    <article class="stat-card">
+
+        <div class="stat-icon orange">
+            <i class="bi bi-calendar-check"></i>
+        </div>
+
+        <p>This Week</p>
+
+        <h2>{{ weekly_workouts }}</h2>
+
+        <small>Workouts completed</small>
+
+    </article>
+
+    <article class="stat-card">
+
+        <div class="stat-icon blue">
+            <i class="bi bi-speedometer2"></i>
+        </div>
+
+        <p>Current Weight</p>
+
+        <h2>
+            {{ profile.weight }}
+            <span>kg</span>
+        </h2>
+
+        <small>Latest profile weight</small>
+
+    </article>
+
+    <article class="stat-card">
+
+        <div class="stat-icon purple">
+            <i class="bi bi-heart-pulse"></i>
+        </div>
+
+        <p>Current BMI</p>
+
+        <h2>
+            {{ profile.bmi|default_if_none:"--" }}
+        </h2>
+
+        <small>Body mass index</small>
+
+    </article>
 
 </div>
 
-<div class="dashboard-panel">
 
-    <h2>Your Fitness Goal</h2>
+<!-- Fitness Information -->
 
-    <p>{{ profile.get_fitness_goal_display }}</p>
+<div class="dashboard-grid">
 
-    <h3>Fitness Level</h3>
+    <section class="dashboard-panel">
 
-    <p>{{ profile.get_fitness_level_display }}</p>
+        <div class="panel-heading">
 
-    <a href="{% url 'profile' %}" class="btn">
-        Update Profile
-    </a>
+            <h3>Your Fitness Goal</h3>
+
+            <i class="bi bi-bullseye"></i>
+
+        </div>
+
+        <h2 class="primary-text">
+            {{ profile.get_fitness_goal_display }}
+        </h2>
+
+        <div class="detail-row">
+
+            <span>Fitness Level</span>
+
+            <strong>
+                {{ profile.get_fitness_level_display }}
+            </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+            <span>Activity Level</span>
+
+            <strong>
+                {{ profile.get_activity_level_display }}
+            </strong>
+
+        </div>
+
+        <div class="detail-row">
+
+            <span>Target Weight</span>
+
+            <strong>
+
+                {% if profile.target_weight %}
+
+                    {{ profile.target_weight }} kg
+
+                {% else %}
+
+                    Not set
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+        {% if weight_difference != None %}
+
+            <div class="detail-row">
+
+                <span>Distance from target</span>
+
+                <strong>
+                    {{ weight_difference }} kg
+                </strong>
+
+            </div>
+
+        {% endif %}
+
+        <a href="{% url 'profile' %}"
+           class="btn-outline">
+
+            Update Goal
+
+        </a>
+
+    </section>
+
+
+    <!-- Recent Activity -->
+
+    <section class="dashboard-panel">
+
+        <div class="panel-heading">
+
+            <h3>Recent Activity</h3>
+
+            <i class="bi bi-clock-history"></i>
+
+        </div>
+
+        {% for session in recent_workouts %}
+
+            <div class="activity-item">
+
+                <div class="stat-icon">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+
+                <div class="activity-details">
+
+                    <strong>
+
+                        {% if session.workout_day %}
+
+                            {{ session.workout_day.title }}
+
+                        {% else %}
+
+                            Workout Session
+
+                        {% endif %}
+
+                    </strong>
+
+                    <p>
+                        {{ session.completed_at|default:session.started_at|date:"d M Y" }}
+                    </p>
+
+                </div>
+
+                <small>
+                    {{ session.duration_minutes }} min
+                </small>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-state">
+
+                <i class="bi bi-calendar2-check"></i>
+
+                <h3>No workouts yet</h3>
+
+                <p>
+                    Your completed workouts will
+                    appear here.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </section>
 
 </div>
 

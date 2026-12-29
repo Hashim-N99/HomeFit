@@ -1,0 +1,38 @@
+<nav class="navbar">
+
+    <a href="{% url 'home' %}" class="logo">
+        <i class="bi bi-lightning-charge-fill"></i>
+        HOME<span>FIT.</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{% url 'home' %}">Home</a>
+
+        <a href="{% url 'home' %}#features">
+            Features
+        </a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'dashboard' %}"
+               class="nav-btn">
+                Dashboard
+            </a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+            <a href="{% url 'register' %}"
+               class="nav-btn">
+                Get Started
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>

@@ -1,0 +1,120 @@
+<aside class="sidebar" id="sidebar">
+
+    <a href="{% url 'home' %}" class="logo">
+        <i class="bi bi-lightning-charge-fill"></i>
+        HOME<span>FIT.</span>
+    </a>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <nav class="sidebar-menu">
+
+        <a href="{% url 'dashboard' %}"
+           class="menu-link
+           {% if request.resolver_match.url_name == 'dashboard' %}
+               active
+           {% endif %}">
+
+            <i class="bi bi-grid-1x2-fill"></i>
+            Dashboard
+
+        </a>
+
+        <span class="menu-link disabled"
+              aria-disabled="true">
+
+            <i class="bi bi-person-arms-up"></i>
+            Exercises
+            <small>Soon</small>
+
+        </span>
+
+        <span class="menu-link disabled"
+              aria-disabled="true">
+
+            <i class="bi bi-calendar-week"></i>
+            Workout Plans
+            <small>Soon</small>
+
+        </span>
+
+        <span class="menu-link disabled"
+              aria-disabled="true">
+
+            <i class="bi bi-graph-up-arrow"></i>
+            Progress
+            <small>Soon</small>
+
+        </span>
+
+        <span class="menu-link disabled"
+              aria-disabled="true">
+
+            <i class="bi bi-egg-fried"></i>
+            Nutrition
+            <small>Soon</small>
+
+        </span>
+
+    </nav>
+
+    <p class="menu-label">ACCOUNT</p>
+
+    <nav class="sidebar-menu">
+
+        <a href="{% url 'profile' %}"
+           class="menu-link
+           {% if request.resolver_match.url_name == 'profile' %}
+               active
+           {% endif %}">
+
+            <i class="bi bi-person-circle"></i>
+            My Profile
+
+        </a>
+
+        {% if user.is_staff %}
+
+            <a href="{% url 'admin:index' %}"
+               class="menu-link">
+
+                <i class="bi bi-shield-lock"></i>
+                Admin Panel
+
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="sidebar-tip">
+
+            <i class="bi bi-lightning-charge-fill"></i>
+
+            <h4>Keep Going!</h4>
+
+            <p>
+                Consistency is the key to progress.
+            </p>
+
+        </div>
+
+        <form method="POST"
+              action="{% url 'logout' %}">
+
+            {% csrf_token %}
+
+            <button type="submit" class="logout-btn">
+
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>

@@ -14,91 +14,66 @@
         {% block title %}HomeFit{% endblock %}
     </title>
 
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+
     <link rel="stylesheet"
           href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}
+    {% endblock %}
 
 </head>
 
 <body>
 
-    <nav class="navbar">
+    {% block layout %}
 
-        <a href="{% url 'home' %}" class="logo">
-            HOME<span>FIT.</span>
-        </a>
+        {% include 'components/navbar.html' %}
 
-        <div class="nav-links">
+        <main class="container">
 
-            {% if user.is_authenticated %}
+            {% if messages %}
 
-                <a href="{% url 'dashboard' %}">
-                    Dashboard
-                </a>
+                {% for message in messages %}
 
-                <a href="{% url 'profile' %}">
-                    Profile
-                </a>
+                    <div class="message {{ message.tags }}">
+                        {{ message }}
+                    </div>
 
-                {% if user.is_staff %}
-
-                    <a href="{% url 'admin:index' %}">
-                        Admin
-                    </a>
-
-                {% endif %}
-
-                <form method="POST"
-                      action="{% url 'logout' %}">
-
-                    {% csrf_token %}
-
-                    <button type="submit"
-                            class="logout-btn">
-                        Logout
-                    </button>
-
-                </form>
-
-            {% else %}
-
-                <a href="{% url 'login' %}">
-                    Login
-                </a>
-
-                <a href="{% url 'register' %}"
-                   class="nav-btn">
-                    Get Started
-                </a>
+                {% endfor %}
 
             {% endif %}
 
-        </div>
+            {% block content %}
+            {% endblock %}
 
-    </nav>
+        </main>
 
-    <main class="container">
+        {% include 'components/footer.html' %}
 
-        {% if messages %}
+    {% endblock %}
 
-            {% for message in messages %}
+    <script src="{% static 'js/main.js' %}"></script>
 
-                <div class="message {{ message.tags }}">
-                    {{ message }}
-                </div>
-
-            {% endfor %}
-
-        {% endif %}
-
-        {% block content %}
-        {% endblock %}
-
-    </main>
-
-    <footer>
-        <p>HomeFit &copy; {% now "Y" %} |
-           Build a stronger you.</p>
-    </footer>
+    {% block extra_js %}
+    {% endblock %}
 
 </body>
 

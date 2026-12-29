@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block layout %}
+
+<div class="dashboard-layout">
+
+    {% include 'components/sidebar.html' %}
+
+    <div class="sidebar-overlay"
+         id="sidebarOverlay">
+    </div>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <div class="topbar-left">
+
+                <button type="button"
+                        id="menuToggle"
+                        class="menu-toggle"
+                        aria-label="Toggle navigation"
+                        aria-controls="sidebar"
+                        aria-expanded="false">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <div>
+
+                    <h3>
+                        {% block page_title %}
+                            Dashboard
+                        {% endblock %}
+                    </h3>
+
+                    <p>{% now "l, d F Y" %}</p>
+
+                </div>
+
+            </div>
+
+            <a href="{% url 'profile' %}"
+               class="topbar-profile">
+
+                {% if user.userprofile.profile_image %}
+
+                    <img src="{{ user.userprofile.profile_image.url }}"
+                         alt="Profile picture">
+
+                {% else %}
+
+                    <div class="avatar">
+
+                        {{ user.username|first|upper }}
+
+                    </div>
+
+                {% endif %}
+
+                <div class="topbar-user">
+
+                    <strong>
+                        {{ user.first_name|default:user.username }}
+                    </strong>
+
+                    <small>My Account</small>
+
+                </div>
+
+            </a>
+
+        </header>
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+        {% block dashboard_content %}
+        {% endblock %}
+
+    </main>
+
+</div>
+
+{% endblock %}

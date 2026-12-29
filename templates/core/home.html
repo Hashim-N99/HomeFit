@@ -4,54 +4,221 @@
 
 {% block content %}
 
-<section class="hero">
+<!-- Hero Section -->
 
-    <span class="eyebrow">
-        YOUR FITNESS. YOUR SPACE.
-    </span>
+<section class="landing-hero">
 
-    <h1>
-        Build a <span>stronger</span> you.
-    </h1>
+    <div class="hero-content">
+
+        <span class="eyebrow">
+            <i class="bi bi-lightning-charge-fill"></i>
+            YOUR FITNESS. YOUR SPACE.
+        </span>
+
+        <h1>
+            BUILD YOUR<br>
+            <span>STRONGEST</span><br>
+            SELF.
+        </h1>
+
+        <p>
+            Transform your fitness journey with
+            home workouts, personalized plans
+            and progress tracking.
+        </p>
+
+        <div class="hero-actions">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'dashboard' %}"
+                   class="btn">
+
+                    Go to Dashboard
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'register' %}"
+                   class="btn">
+
+                    Start Your Journey
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+                <a href="#features"
+                   class="btn-outline">
+
+                    Explore Features
+
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Benefits Section -->
+
+<section class="benefits">
+
+    <div>
+        <i class="bi bi-house-door"></i>
+        Train Anywhere
+    </div>
+
+    <div>
+        <i class="bi bi-clock"></i>
+        Your Own Schedule
+    </div>
+
+    <div>
+        <i class="bi bi-person-check"></i>
+        All Fitness Levels
+    </div>
+
+</section>
+
+
+<!-- Features Section -->
+
+<section class="features-section" id="features">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">
+            EVERYTHING YOU NEED
+        </span>
+
+        <h2>Fitness made simple.</h2>
+
+        <p>
+            Build healthy habits, one workout at a time.
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <article class="feature-card">
+
+            <i class="bi bi-person-arms-up"></i>
+
+            <h3>Exercise Library</h3>
+
+            <p>
+                Discover exercises for different
+                muscle groups and fitness levels.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <i class="bi bi-calendar-week"></i>
+
+            <h3>Workout Plans</h3>
+
+            <p>
+                Follow structured workout routines
+                that match your fitness goals.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <i class="bi bi-graph-up-arrow"></i>
+
+            <h3>Progress Tracking</h3>
+
+            <p>
+                Monitor your weight, measurements
+                and workout history.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <i class="bi bi-stopwatch"></i>
+
+            <h3>Live Workout Mode</h3>
+
+            <p>
+                Stay focused with exercise timers
+                and guided rest periods.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <i class="bi bi-egg-fried"></i>
+
+            <h3>Nutrition Tracking</h3>
+
+            <p>
+                Track your daily meals, calories
+                and nutritional intake.
+            </p>
+
+        </article>
+
+        <article class="feature-card">
+
+            <i class="bi bi-droplet"></i>
+
+            <h3>Water Intake</h3>
+
+            <p>
+                Build consistent hydration habits
+                with daily water tracking.
+            </p>
+
+        </article>
+
+    </div>
+
+    <p class="muted roadmap-note">
+        These fitness modules are part of the
+        HomeFit development roadmap.
+    </p>
+
+</section>
+
+
+<!-- Call to Action -->
+
+<section class="cta-section">
+
+    <h2>Your journey starts today.</h2>
 
     <p>
-        Achieve your fitness goals with home workouts,
-        personalized workout plans and progress tracking.
+        You don't need a gym to become stronger.
     </p>
 
     {% if user.is_authenticated %}
 
         <a href="{% url 'dashboard' %}" class="btn">
-            Go to Dashboard
+            Open Dashboard
         </a>
 
     {% else %}
 
         <a href="{% url 'register' %}" class="btn">
-            Start Your Journey
+            Create Free Account
         </a>
 
     {% endif %}
 
 </section>
-
-<div class="stats-grid">
-
-    <div class="stat-card">
-        <h2>Workout Plans</h2>
-        <p>Train at your own pace.</p>
-    </div>
-
-    <div class="stat-card">
-        <h2>Track Progress</h2>
-        <p>Monitor your fitness journey.</p>
-    </div>
-
-    <div class="stat-card">
-        <h2>Nutrition</h2>
-        <p>Build healthier daily habits.</p>
-    </div>
-
-</div>
 
 {% endblock %}
