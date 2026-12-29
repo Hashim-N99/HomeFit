@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | HomeFit{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+
+    <span class="eyebrow">YOUR FITNESS DASHBOARD</span>
+
+    <h1>
+        Welcome, {{ user.first_name|default:user.username }}!
+    </h1>
+
+    <p>
+        Every workout is a step towards your goal.
+    </p>
+
+</section>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <p>Current Weight</p>
+
+        <h2>{{ profile.weight }} kg</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <p>Target Weight</p>
+
+        <h2>
+            {% if profile.target_weight %}
+                {{ profile.target_weight }} kg
+            {% else %}
+                Not set
+            {% endif %}
+        </h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <p>Current BMI</p>
+
+        <h2>{{ profile.bmi|default_if_none:"--" }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+        <p>Completed Workouts</p>
+
+        <h2>{{ completed_workouts }}</h2>
+
+    </div>
+
+</div>
+
+<div class="dashboard-panel">
+
+    <h2>Your Fitness Goal</h2>
+
+    <p>{{ profile.get_fitness_goal_display }}</p>
+
+    <h3>Fitness Level</h3>
+
+    <p>{{ profile.get_fitness_level_display }}</p>
+
+    <a href="{% url 'profile' %}" class="btn">
+        Update Profile
+    </a>
+
+</div>
+
+{% endblock %}

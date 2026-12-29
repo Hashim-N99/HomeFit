@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | HomeFit{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <span class="eyebrow">
+        YOUR FITNESS. YOUR SPACE.
+    </span>
+
+    <h1>
+        Build a <span>stronger</span> you.
+    </h1>
+
+    <p>
+        Achieve your fitness goals with home workouts,
+        personalized workout plans and progress tracking.
+    </p>
+
+    {% if user.is_authenticated %}
+
+        <a href="{% url 'dashboard' %}" class="btn">
+            Go to Dashboard
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'register' %}" class="btn">
+            Start Your Journey
+        </a>
+
+    {% endif %}
+
+</section>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h2>Workout Plans</h2>
+        <p>Train at your own pace.</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>Track Progress</h2>
+        <p>Monitor your fitness journey.</p>
+    </div>
+
+    <div class="stat-card">
+        <h2>Nutrition</h2>
+        <p>Build healthier daily habits.</p>
+    </div>
+
+</div>
+
+{% endblock %}

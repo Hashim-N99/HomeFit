@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | HomeFit{% endblock %}
+
+{% block content %}
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <span class="eyebrow">START YOUR JOURNEY</span>
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Take the first step towards a stronger you.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-bottom">
+
+            Already have an account?
+
+            <a href="{% url 'login' %}">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile | HomeFit{% endblock %}
+
+{% block content %}
+
+<div class="profile-container">
+
+    <div class="profile-header">
+
+        {% if profile.profile_image %}
+
+            <img src="{{ profile.profile_image.url }}"
+                 alt="Profile picture"
+                 class="profile-image">
+
+        {% else %}
+
+            <div class="profile-placeholder">
+                {{ user.username|first|upper }}
+            </div>
+
+        {% endif %}
+
+        <h1>{{ user.first_name|default:user.username }}</h1>
+
+        <p>{{ user.email }}</p>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <p>Height</p>
+            <h2>{{ profile.height|default_if_none:"--" }} cm</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Weight</p>
+            <h2>{{ profile.weight|default_if_none:"--" }} kg</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>BMI</p>
+            <h2>{{ profile.bmi|default_if_none:"--" }}</h2>
+        </div>
+
+    </div>
+
+    <div class="auth-card wide-card">
+
+        <h2>Edit Profile</h2>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <h3>Personal Information</h3>
+
+            {{ user_form.as_p }}
+
+            <h3>Fitness Information</h3>
+
+            {{ profile_form.as_p }}
+
+            <button type="submit" class="btn">
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

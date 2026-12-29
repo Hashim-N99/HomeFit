@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Fitness Setup | HomeFit{% endblock %}
+
+{% block content %}
+
+<div class="auth-wrapper">
+
+    <div class="auth-card wide-card">
+
+        <span class="eyebrow">PERSONALIZE YOUR EXPERIENCE</span>
+
+        <h1>Fitness Profile</h1>
+
+        <p class="subtitle">
+            Tell us about yourself and your fitness goals.
+        </p>
+
+        <form method="POST"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn">
+                Complete Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
