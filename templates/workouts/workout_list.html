@@ -1,0 +1,222 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Workout Plans | HomeFit{% endblock %}
+
+{% block page_title %}Workout Plans{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/workouts.css' %}">
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="workout-page">
+
+    <!-- Page Header -->
+    <div class="wk-page-header">
+
+        <div>
+            <span class="wk-eyebrow">TRAIN SMARTER</span>
+
+            <h1>Workout Plans</h1>
+
+            <p>
+                Build your routine, stay consistent
+                and achieve your fitness goals.
+            </p>
+        </div>
+
+        <a href="{% url 'workout_create' %}"
+           class="wk-btn wk-btn-primary">
+
+            <i class="bi bi-plus-lg"></i>
+            Create Workout
+
+        </a>
+
+    </div>
+
+
+    <!-- Statistics -->
+    <div class="wk-stats-grid">
+
+        <div class="wk-stat-card">
+
+            <div class="wk-stat-icon">
+                <i class="bi bi-lightning-charge"></i>
+            </div>
+
+            <div>
+                <h2>{{ total_my_workouts }}</h2>
+                <p>My Workouts</p>
+            </div>
+
+        </div>
+
+        <div class="wk-stat-card">
+
+            <div class="wk-stat-icon">
+                <i class="bi bi-collection"></i>
+            </div>
+
+            <div>
+                <h2>{{ total_public_workouts }}</h2>
+                <p>Public Workout Plans</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Search and Filters -->
+    <form method="GET" class="wk-filters">
+
+        <div class="wk-search">
+
+            <i class="bi bi-search"></i>
+
+            <input type="search"
+                   name="search"
+                   value="{{ search }}"
+                   placeholder="Search workout plans..."
+                   aria-label="Search workout plans">
+
+        </div>
+
+        <select name="difficulty"
+                aria-label="Difficulty">
+
+            <option value="">All Difficulties</option>
+
+            {% for value, label in difficulty_choices %}
+
+            <option value="{{ value }}"
+                {% if selected_difficulty == value %}
+                    selected
+                {% endif %}>
+
+                {{ label }}
+
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit"
+                class="wk-btn wk-btn-primary">
+
+            <i class="bi bi-funnel"></i>
+            Apply Filters
+
+        </button>
+
+        <a href="{% url 'workout_list' %}"
+           class="wk-btn wk-btn-outline">
+
+            Reset
+
+        </a>
+
+    </form>
+
+
+    <!-- Personal Workouts -->
+    <section class="wk-section">
+
+        <div class="wk-section-header">
+
+            <h2>
+                <i class="bi bi-person"></i>
+                My Workouts
+            </h2>
+
+            <span>{{ my_workouts|length }} plans</span>
+
+        </div>
+
+        <div class="wk-card-grid">
+
+            {% for workout in my_workouts %}
+
+                {% include 'workouts/workout_card.html' with personal=True %}
+
+            {% empty %}
+
+                <div class="wk-empty">
+
+                    <i class="bi bi-calendar-plus"></i>
+
+                    <h3>No workout plans found</h3>
+
+                    <p>
+                        Create your own workout plan
+                        or try changing your filters.
+                    </p>
+
+                    <a href="{% url 'workout_create' %}"
+                       class="wk-btn wk-btn-primary">
+
+                        Create Workout
+
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- Public Workout Library -->
+    <section class="wk-section">
+
+        <div class="wk-section-header">
+
+            <h2>
+                <i class="bi bi-collection"></i>
+                Workout Library
+            </h2>
+
+            <span>{{ public_workouts|length }} plans</span>
+
+        </div>
+
+        <p class="wk-muted">
+            Explore public workout plans and
+            customize them for your own fitness journey.
+        </p>
+
+        <div class="wk-card-grid">
+
+            {% for workout in public_workouts %}
+
+                {% include 'workouts/workout_card.html' with personal=False %}
+
+            {% empty %}
+
+                <div class="wk-empty">
+
+                    <i class="bi bi-collection"></i>
+
+                    <h3>No public workouts found</h3>
+
+                    <p>
+                        Public workout plans will appear here.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

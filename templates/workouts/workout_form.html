@@ -1,0 +1,200 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}{{ page_title }} | HomeFit{% endblock %}
+
+{% block page_title %}{{ page_title }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/workouts.css' %}">
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="workout-page">
+
+    <a href="{% url 'workout_list' %}"
+       class="wk-back">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Workouts
+
+    </a>
+
+    <div class="wk-page-header">
+
+        <div>
+
+            <span class="wk-eyebrow">
+                BUILD YOUR ROUTINE
+            </span>
+
+            <h1>{{ page_title }}</h1>
+
+            <p>
+                Customize your workout plan
+                to match your fitness goals.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="wk-form-layout">
+
+        <div class="wk-panel">
+
+            <form method="POST"
+                  enctype="multipart/form-data"
+                  class="wk-form">
+
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+
+                    {% if field.name == 'is_public' %}
+
+                        <div class="wk-checkbox-group">
+
+                            {{ field }}
+
+                            <div>
+
+                                <label for="{{ field.id_for_label }}">
+                                    Make this workout public
+                                </label>
+
+                                <p>
+                                    Other users can view and copy
+                                    your workout plan.
+                                </p>
+
+                                {{ field.errors }}
+
+                            </div>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="wk-field">
+
+                            <label for="{{ field.id_for_label }}">
+
+                                {{ field.label }}
+
+                                {% if field.field.required %}
+                                    <span class="wk-required">*</span>
+                                {% endif %}
+
+                            </label>
+
+                            {{ field }}
+
+                            {% if field.help_text %}
+                                <small>{{ field.help_text }}</small>
+                            {% endif %}
+
+                            {{ field.errors }}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+
+                <div class="wk-form-actions">
+
+                    {% if is_edit %}
+
+                        <a href="{% url 'workout_detail' workout.pk %}"
+                           class="wk-btn wk-btn-outline">
+
+                            Cancel
+
+                        </a>
+
+                    {% else %}
+
+                        <a href="{% url 'workout_list' %}"
+                           class="wk-btn wk-btn-outline">
+
+                            Cancel
+
+                        </a>
+
+                    {% endif %}
+
+                    <button type="submit"
+                            class="wk-btn wk-btn-primary">
+
+                        <i class="bi bi-check-lg"></i>
+                        {{ button_text }}
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- Information Panel -->
+        <aside class="wk-panel wk-guide">
+
+            <div class="wk-stat-icon">
+                <i class="bi bi-lightbulb"></i>
+            </div>
+
+            <h3>Build your ideal routine</h3>
+
+            <p>
+                Start with the basic workout information.
+                You can configure your exercises after saving.
+            </p>
+
+            <div class="wk-guide-item">
+                <i class="bi bi-check-circle"></i>
+                Choose a suitable difficulty.
+            </div>
+
+            <div class="wk-guide-item">
+                <i class="bi bi-check-circle"></i>
+                Set your training duration.
+            </div>
+
+            <div class="wk-guide-item">
+                <i class="bi bi-check-circle"></i>
+                Configure your weekly schedule.
+            </div>
+
+            <div class="wk-guide-item">
+                <i class="bi bi-check-circle"></i>
+                Add exercises to training days.
+            </div>
+
+            {% if not is_edit %}
+
+                <div class="wk-notice">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    Seven workout days will be
+                    automatically created for you.
+
+                </div>
+
+            {% endif %}
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

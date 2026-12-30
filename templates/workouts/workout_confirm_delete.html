@@ -1,0 +1,89 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Delete Workout | HomeFit{% endblock %}
+
+{% block page_title %}Delete Workout{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/workouts.css' %}">
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="workout-page">
+
+    <a href="{% url 'workout_detail' workout.pk %}"
+       class="wk-back">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Workout Plan
+
+    </a>
+
+    <div class="wk-panel wk-delete-panel">
+
+        <div class="wk-delete-icon">
+
+            <i class="bi bi-trash3"></i>
+
+        </div>
+
+        <h1>Delete Workout Plan?</h1>
+
+        <p>
+
+            Are you sure you want to delete
+
+            <strong>{{ workout.name }}</strong>?
+
+        </p>
+
+        <div class="wk-danger-notice">
+
+            <i class="bi bi-exclamation-triangle"></i>
+
+            All associated workout days and exercise
+            configurations will be permanently deleted.
+
+            This action cannot be undone.
+
+        </div>
+
+        <p class="wk-muted">
+
+            Exercises in your exercise library
+            will not be deleted.
+
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="wk-form-actions">
+
+                <a href="{% url 'workout_detail' workout.pk %}"
+                   class="wk-btn wk-btn-outline">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="wk-btn wk-btn-danger">
+
+                    <i class="bi bi-trash"></i>
+                    Delete Workout
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

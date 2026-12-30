@@ -1,0 +1,120 @@
+<article class="wk-card">
+
+    <!-- Workout Cover -->
+    <div class="wk-card-cover">
+
+        {% if workout.image %}
+
+            <img src="{{ workout.image.url }}"
+                 alt="{{ workout.name }}"
+                 loading="lazy">
+
+        {% else %}
+
+            <div class="wk-cover-placeholder">
+                <i class="bi bi-lightning-charge-fill"></i>
+            </div>
+
+        {% endif %}
+
+        <span class="wk-level wk-level-{{ workout.difficulty }}">
+
+            {{ workout.get_difficulty_display }}
+
+        </span>
+
+    </div>
+
+
+    <!-- Workout Information -->
+    <div class="wk-card-body">
+
+        <div class="wk-card-title">
+
+            <h3>{{ workout.name }}</h3>
+
+            {% if workout.is_public %}
+
+                <i class="bi bi-globe2"
+                   title="Public workout"></i>
+
+            {% else %}
+
+                <i class="bi bi-lock"
+                   title="Private workout"></i>
+
+            {% endif %}
+
+        </div>
+
+        <p class="wk-card-description">
+
+            {{ workout.description|truncatewords:18 }}
+
+        </p>
+
+        <div class="wk-card-meta">
+
+            <span>
+                <i class="bi bi-calendar-week"></i>
+                {{ workout.duration_weeks }} weeks
+            </span>
+
+            <span>
+                <i class="bi bi-lightning-charge"></i>
+                {{ workout.total_exercises }} exercises
+            </span>
+
+            <span>
+                <i class="bi bi-calendar3"></i>
+                {{ workout.total_days }} days
+            </span>
+
+        </div>
+
+
+        <!-- Card Actions -->
+        <div class="wk-card-actions">
+
+            {% if personal %}
+
+                <a href="{% url 'workout_edit' workout.pk %}"
+                   class="wk-btn wk-btn-outline">
+
+                    <i class="bi bi-pencil"></i>
+                    Edit
+
+                </a>
+
+            {% else %}
+
+                <form method="POST"
+                      action="{% url 'workout_copy' workout.pk %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit"
+                            class="wk-btn wk-btn-outline">
+
+                        <i class="bi bi-copy"></i>
+                        Copy
+
+                    </button>
+
+                </form>
+
+            {% endif %}
+
+            <a href="{% url 'workout_detail' workout.pk %}"
+               class="wk-btn wk-btn-primary">
+
+                View Plan
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</article>

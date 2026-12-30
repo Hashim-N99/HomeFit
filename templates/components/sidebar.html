@@ -33,14 +33,18 @@
         </a>
 
 
-        <span class="menu-link disabled"
-              aria-disabled="true">
+        
+        <a href="{% url 'workout_list' %}"
+            class="menu-link
+            {% if request.resolver_match.url_name == 'workout_list' or request.resolver_match.url_name == 'workout_create' or request.resolver_match.url_name == 'workout_detail' or request.resolver_match.url_name == 'workout_edit' or request.resolver_match.url_name == 'workout_delete' or request.resolver_match.url_name == 'workout_day_edit' or request.resolver_match.url_name == 'workout_exercises' %}
+                active
+            {% endif %}">
 
             <i class="bi bi-calendar-week"></i>
             Workout Plans
-            <small>Soon</small>
 
-        </span>
+        </a>
+
 
         <span class="menu-link disabled"
               aria-disabled="true">

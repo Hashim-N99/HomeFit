@@ -1,0 +1,295 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Manage Exercises | HomeFit{% endblock %}
+
+{% block page_title %}Manage Exercises{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/workouts.css' %}">
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="workout-page">
+
+    <a href="{% url 'workout_detail' workout.pk %}"
+       class="wk-back">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Workout Plan
+
+    </a>
+
+    <div class="wk-page-header">
+
+        <div>
+
+            <span class="wk-eyebrow">
+
+                DAY {{ day.day_number }}
+                · {{ weekday_name }}
+
+            </span>
+
+            <h1>Manage Exercises</h1>
+
+            <p>{{ day.title }} · {{ workout.name }}</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Live Statistics -->
+    <div class="wk-stats-grid wk-stats-three">
+
+        <div class="wk-stat-card">
+
+            <div>
+                <h2 id="exercise-count">0</h2>
+                <p>Exercises</p>
+            </div>
+
+        </div>
+
+        <div class="wk-stat-card">
+
+            <div>
+                <h2 id="total-sets">0</h2>
+                <p>Total Sets</p>
+            </div>
+
+        </div>
+
+        <div class="wk-stat-card">
+
+            <div>
+                <h2 id="total-reps">0</h2>
+                <p>Total Repetitions</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <form method="POST"
+          id="workout-exercise-form"
+          class="wk-form">
+
+        {% csrf_token %}
+
+        {{ formset.management_form }}
+
+        {{ formset.non_form_errors }}
+
+
+        <div id="exercise-form-container">
+
+            {% for form in formset %}
+
+                <div class="wk-exercise-form">
+
+                    {% for hidden in form.hidden_fields %}
+
+                        {{ hidden }}
+                        {{ hidden.errors }}
+
+                    {% endfor %}
+
+                    <div class="wk-exercise-form-header">
+
+                        <h3 class="exercise-form-title">
+
+                            Exercise {{ forloop.counter }}
+
+                        </h3>
+
+                        <button type="button"
+                                class="wk-btn wk-btn-danger remove-exercise">
+
+                            <i class="bi bi-trash"></i>
+                            Remove
+
+                        </button>
+
+                    </div>
+
+                    {{ form.non_field_errors }}
+
+                    <div class="wk-field">
+
+                        <label for="{{ form.exercise.id_for_label }}">
+
+                            Select Exercise
+
+                        </label>
+
+                        {{ form.exercise }}
+                        {{ form.exercise.errors }}
+
+                    </div>
+
+                    <div class="wk-fields-grid">
+
+                        {% for field in form.visible_fields %}
+
+                            {% if field.name != 'exercise' and field.name != 'DELETE' %}
+
+                                <div class="wk-field">
+
+                                    <label for="{{ field.id_for_label }}">
+
+                                        {{ field.label }}
+
+                                    </label>
+
+                                    {{ field }}
+                                    {{ field.errors }}
+
+                                </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="wk-delete-field" hidden>
+
+                        {{ form.DELETE }}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Empty Form Template -->
+        <template id="empty-exercise-form">
+
+            <div class="wk-exercise-form">
+
+                {% for hidden in formset.empty_form.hidden_fields %}
+
+                    {{ hidden }}
+
+                {% endfor %}
+
+                <div class="wk-exercise-form-header">
+
+                    <h3 class="exercise-form-title">
+
+                        New Exercise
+
+                    </h3>
+
+                    <button type="button"
+                            class="wk-btn wk-btn-danger remove-exercise">
+
+                        <i class="bi bi-trash"></i>
+                        Remove
+
+                    </button>
+
+                </div>
+
+                <div class="wk-field">
+
+                    <label for="{{ formset.empty_form.exercise.id_for_label }}">
+
+                        Select Exercise
+
+                    </label>
+
+                    {{ formset.empty_form.exercise }}
+
+                </div>
+
+                <div class="wk-fields-grid">
+
+                    {% for field in formset.empty_form.visible_fields %}
+
+                        {% if field.name != 'exercise' and field.name != 'DELETE' %}
+
+                            <div class="wk-field">
+
+                                <label for="{{ field.id_for_label }}">
+
+                                    {{ field.label }}
+
+                                </label>
+
+                                {{ field }}
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="wk-delete-field" hidden>
+
+                    {{ formset.empty_form.DELETE }}
+
+                </div>
+
+            </div>
+
+        </template>
+
+
+        <button type="button"
+                id="add-exercise"
+                class="wk-btn wk-btn-outline wk-add-exercise">
+
+            <i class="bi bi-plus-circle"></i>
+            Add Another Exercise
+
+        </button>
+
+
+        <div class="wk-notice">
+
+            <i class="bi bi-info-circle"></i>
+
+            For timed exercises such as Plank,
+            set repetitions to 0 and enter the duration
+            in seconds. For repetition-based exercises,
+            set the duration to 0.
+
+        </div>
+
+
+        <div class="wk-form-actions">
+
+            <a href="{% url 'workout_detail' workout.pk %}"
+               class="wk-btn wk-btn-outline">
+
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="wk-btn wk-btn-primary">
+
+                <i class="bi bi-check-lg"></i>
+                Save Exercises
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script src="{% static 'js/workouts.js' %}" defer></script>
+
+{% endblock %}

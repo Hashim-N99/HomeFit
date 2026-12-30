@@ -1,0 +1,124 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Configure Workout Day | HomeFit{% endblock %}
+
+{% block page_title %}Configure Workout Day{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/workouts.css' %}">
+{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="workout-page">
+
+    <a href="{% url 'workout_detail' workout.pk %}"
+       class="wk-back">
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Workout Plan
+
+    </a>
+
+    <div class="wk-page-header">
+
+        <div>
+
+            <span class="wk-eyebrow">
+
+                DAY {{ day.day_number }}
+                · {{ weekday_name }}
+
+            </span>
+
+            <h1>Configure Workout Day</h1>
+
+            <p>{{ workout.name }}</p>
+
+        </div>
+
+    </div>
+
+    <div class="wk-panel wk-narrow">
+
+        <form method="POST" class="wk-form">
+
+            {% csrf_token %}
+
+            {{ form.non_field_errors }}
+
+            <div class="wk-field">
+
+                <label for="{{ form.title.id_for_label }}">
+
+                    Workout Day Title
+
+                </label>
+
+                {{ form.title }}
+                {{ form.title.errors }}
+
+            </div>
+
+            <div class="wk-checkbox-group">
+
+                {{ form.is_rest_day }}
+
+                <div>
+
+                    <label for="{{ form.is_rest_day.id_for_label }}">
+
+                        Mark as rest day
+
+                    </label>
+
+                    <p>
+
+                        Uncheck this option to add exercises
+                        and make this a training day.
+
+                    </p>
+
+                    {{ form.is_rest_day.errors }}
+
+                </div>
+
+            </div>
+
+            <div class="wk-notice">
+
+                <i class="bi bi-info-circle"></i>
+
+                Existing exercises must be removed
+                before converting a training day
+                into a rest day.
+
+            </div>
+
+            <div class="wk-form-actions">
+
+                <a href="{% url 'workout_detail' workout.pk %}"
+                   class="wk-btn wk-btn-outline">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="wk-btn wk-btn-primary">
+
+                    <i class="bi bi-check-lg"></i>
+                    Save Day
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
