@@ -176,6 +176,7 @@ class WorkoutExerciseForm(forms.ModelForm):
         duration = cleaned_data.get('duration_seconds')
         order = cleaned_data.get('order')
 
+        # Validate repetitions and duration
         if reps is not None and duration is not None:
 
             if reps == 0 and duration == 0:
@@ -184,6 +185,14 @@ class WorkoutExerciseForm(forms.ModelForm):
                     'Enter repetitions or a duration.'
                 )
 
+            if reps > 0 and duration > 0:
+
+                raise forms.ValidationError(
+                    'An exercise cannot have both repetitions '
+                    'and duration. Set one of them to zero.'
+                )
+
+        # Validate exercise order
         if order is not None and order < 1:
 
             self.add_error(
